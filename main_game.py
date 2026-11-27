@@ -1,4 +1,3 @@
-import random
 import pygame
 from Personnage import Personnage
 from personnage_manager import PersonnageManager
@@ -10,6 +9,7 @@ from config import WIDTH, HEIGHT
 from image_manager import im
 from level_manager import level_manager
 from Potion import Potion
+from Battlefield import Battlefield
 
 
 # ---------- INITIALISATION PYGAME ----------
@@ -22,6 +22,8 @@ clock = pygame.time.Clock()
 level_display_time = 0
 death_timer = 0
 game_over = False
+room = None
+room_nb = 1
 
 running = True
 dt = 0
@@ -221,68 +223,13 @@ while running:
                         pygame.Vector2(200, 360)
                     )
 
-                    nombre = level_manager.nombre_enemies()
-
-                    pm.generate_wave(
-                        (WIDTH, HEIGHT),
-                        wm,
-                        nombre
-                    )
+                    room = Battlefield(env_images.get('background'), "battlefield", room_nb)
 
                     game_started = True
 
         pygame.display.flip()
         continue
-
-    #######
-    ##JEU##
-    #######
-
-    # Fond
-    screen.blit(
-        env_images.get('background'),
-        (0, 0)
-    )
-
-    # Niveau
-    text_surface = my_font.render(
-        'Niveau = ' + str(level_manager.get_level()),
-        False,
-        (255, 255, 255)
-    )
-
-    screen.blit(
-        text_surface,
-        (0, 0)
-    )
-
-    # Nombre de potions
-    nb_potions = 0
-    for item in main_player.get_inventory().get_items():
-        if isinstance(item, Potion):
-            nb_potions += item._current_stack
-
-    text_surface = my_font.render(
-        'Potions = ' + str(nb_potions),
-        False,
-        (255, 255, 255)
-    )
-
-    screen.blit(
-        text_surface,
-        (0, 50)
-    )
-
-    text_gold = my_font.render(
-        'Gold = ' + str(main_player.get_gold()),
-        False,
-        (255, 215, 0)
-    )
-
-    screen.blit(
-        text_gold,
-        (0, 90)
-    )
+ 
     #################
     ###ÉVÉNEMENTS####
     #################
@@ -334,7 +281,7 @@ while running:
     ###LEVEL UP###
     ##############
 
-    if level_manager.is_level_finished(
+    if room.is_level_finished(
         pm.get_personnage_list(),
         main_player
     ):
@@ -468,7 +415,7 @@ while running:
     pygame.display.flip()
 
     # FPS
-    dt = clock.tick(60) / 1000
+    dt = clock.tick(120) / 1000
 
 
 pygame.quit()

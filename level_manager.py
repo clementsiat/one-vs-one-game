@@ -8,11 +8,6 @@ class LevelManager:
         self._niv = niv
         self._pm = personnage_manager.PersonnageManager.get_instance()
 
-
-    def nombre_enemies(self):
-        nb_enemy = random.randint(self._niv +1, self._niv +2)
-        return nb_enemy
-
     def get_level(self):
         return self._niv
 

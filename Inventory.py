@@ -66,13 +66,23 @@ class Inventory:
                 font = pygame.font.SysFont("Arial", 16)
                 texte = font.render(str(item._current_stack), True, (0, 0, 0))
                 screen.blit(texte, (x + size - 18, y + size - 20))
-            image_diagonale = pygame.transform.rotate(image, -45)
-            taille_max = size - 12
-            largeur_img, hauteur_img = image_diagonale.get_size()
-            facteur = min(taille_max / max(1, largeur_img), taille_max / max(1, hauteur_img))
-            nouvelle_taille = (max(1, int(largeur_img * facteur)), max(1, int(hauteur_img * facteur)))
-            image_finale = pygame.transform.smoothscale(image_diagonale, nouvelle_taille)
-            screen.blit(image_finale, image_finale.get_rect(center=(x + size // 2, y + size // 2)))
+            if hasattr(item, "get_durability") and hasattr(item, "_max_durability"):
+                pourcentage = max(0, min(1, item.get_durability() / item._max_durability))
+                largeur_barre = 36
+                hauteur_barre = 4
+                barre_x = x + (size - largeur_barre) // 2
+                barre_y = y + 3
+                pygame.draw.rect(screen, (70, 70, 70),
+                                (barre_x, barre_y, largeur_barre, hauteur_barre))
+                if pourcentage > 0.5:
+                    couleur = (0, 200, 0)
+                elif pourcentage > 0.2:
+                    couleur = (255, 165, 0)
+                else:
+                    couleur = (220, 0, 0)
+                pygame.draw.rect(screen, couleur,
+                                (barre_x, barre_y,
+                                int(largeur_barre * pourcentage), hauteur_barre))
 
     def remove(self, item):
         if item not in self._items:

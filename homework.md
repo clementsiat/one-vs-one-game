@@ -68,3 +68,28 @@ Trouver une image de potion Et travailler l'affichage Du nombre de stack dans l'
 - Gagner du gold au kill
 - Afficher une couleur de fond selon la rareté d'un objet dans l'inventaire
 - Bonus: Bossrr sur des salles "Forge" ou on peut payer un mutate.
+
+Devoirs du 22/11
+
+Phagociter petit a petit l'affichage et la gestion des ennemis de main_game dans Battlefield.
+L'objectif: Faire une succession de room de type battlefield.
+Si un element est suceptible d'apparaitre ou d'être caculé ailleurs, le mettre dans Room
+Si c'est propre a un champ de bataille -> dans Battlefield.
+On aimerais donc que le battlefield:
+- Créé les ennemis
+- Récupère le main player ( pour la Room entière )
+- Affiche la room
+- Demande l'affichage du players, demande l'affichage au reste des personnages de self._pm ( normalement code récupérer dans main_game )
+- Faut récupérer pm dans main_game pour le moment pour gérer les collision.
+- On va demander a la room de récupérer les evenements
+- Battlefield va gérer les collisions et les morts selon ces évenements
+- On doit donc avoir une fonction dans room ( genre check_events ) 
+def check_event(self, events):
+    pass / return NotImplementedError()
+et dans Battlefield
+def check_event(self, events):
+# check les collisions et autres touches de la salle.
+- Le battlefield doit aussi gérer la condition de fin
+- main_game fera alors un check_is_finished() et a la fin, nouveau battlefield.
+
+- si ça ça marche, on pourra embrayer sur un Village et faire une alternance ( combat / village )
